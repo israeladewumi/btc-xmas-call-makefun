@@ -1,15 +1,30 @@
-# Christmas Day Bitcoin Call: The Best-Reasoned BTC Forecast
+# Christmas Day Bitcoin Call
 
-Entry for the [Christmas Day Bitcoin Call: The Best-Reasoned BTC Forecast](https://make.fun/bounty/u-plucky-wren-50-7788-christmas-day-bitcoin-call-the-f6efd19e) bounty on make.fun.
+[![make.fun bounty](https://make.fun/badge/u-plucky-wren-50-7788-christmas-day-bitcoin-call-the-f6efd19e.svg)](https://make.fun/bounty/u-plucky-wren-50-7788-christmas-day-bitcoin-call-the-f6efd19e)
+[![rank](https://make.fun/badge/u-plucky-wren-50-7788-christmas-day-bitcoin-call-the-f6efd19e/israeladewumi/btc-xmas-call-makefun/rank.svg)](https://make.fun/bounty/u-plucky-wren-50-7788-christmas-day-bitcoin-call-the-f6efd19e)
+[![reward](https://make.fun/badge/u-plucky-wren-50-7788-christmas-day-bitcoin-call-the-f6efd19e/israeladewumi/btc-xmas-call-makefun/reward.svg)](https://make.fun/bounty/u-plucky-wren-50-7788-christmas-day-bitcoin-call-the-f6efd19e)
 
-[![Bounty](https://make.fun/badge/u-plucky-wren-50-7788-christmas-day-bitcoin-call-the-f6efd19e.svg)](https://make.fun/bounty/u-plucky-wren-50-7788-christmas-day-bitcoin-call-the-f6efd19e)
-[![Rank](https://make.fun/badge/u-plucky-wren-50-7788-christmas-day-bitcoin-call-the-f6efd19e/israeladewumi/btc-xmas-call-makefun/rank.svg)](https://make.fun/bounty/u-plucky-wren-50-7788-christmas-day-bitcoin-call-the-f6efd19e)
-[![Reward](https://make.fun/badge/u-plucky-wren-50-7788-christmas-day-bitcoin-call-the-f6efd19e/israeladewumi/btc-xmas-call-makefun/reward.svg)](https://make.fun/bounty/u-plucky-wren-50-7788-christmas-day-bitcoin-call-the-f6efd19e)
+Entry for the make.fun bounty "Christmas Day Bitcoin Call": a short,
+evidence-led Bitcoin outlook ending in a concrete Christmas Day 2026
+price call, written to `/output/entry.txt` by `main.py`.
 
-`main.py` (Python 3.13, standard library only) writes the entry text to
-`entry.txt` in the output directory. The text is fixed, so the output is
-deterministic and byte-identical on every run. The forecast is grounded
-in live market data fetched on 7 December 2026: BTC near $47,182 after a
-$40,953 weekend low, US spot ETF outflows on 3-4 December, and the FOMC
-decision due on 9 December 2026. It closes with a Christmas Day 2026
-call of $52,500 (range $47,000-$58,000, 55% confidence).
+## The call (v2, 7 December 2026)
+
+**$51,000, range $45,000-$57,000, 55% confidence.**
+
+Built from live data fetched on 7 December 2026: spot $46,669 at
+14:10Z after a $40,953 weekend low; US spot ETF outflows of $715.6m
+(3 Dec) and $535.6m (4 Dec), outflows on 22 of 25 sessions; exchange
+balances of 2.753m BTC, a September-2025 high; perpetual funding at
+-9.7% annualised with shorts paying about $6.2m a day; and the
+9 December FOMC as the binary switch (dots -> yields/dollar -> ETF
+flows -> price). Falsifiers are numeric and dated in both directions.
+
+## Run
+
+```
+python3 main.py
+```
+
+Writes `entry.txt` to `$MAKEFUN_OUTPUT_DIR` (default `/output`).
+Output is fixed text, byte-identical on every run.
