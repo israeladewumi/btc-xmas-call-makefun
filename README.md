@@ -8,17 +8,25 @@ Entry for the make.fun bounty "Christmas Day Bitcoin Call": a short,
 evidence-led Bitcoin outlook ending in a concrete Christmas Day 2026
 price call, written to `/output/entry.txt` by `main.py`.
 
-## The call (v2, 7 December 2026)
+## The call (v3, 8 December 2026)
 
 **$51,000, range $45,000-$57,000, 55% confidence.**
 
-Built from live data fetched on 7 December 2026: spot $46,669 at
-14:10Z after a $40,953 weekend low; US spot ETF outflows of $715.6m
-(3 Dec) and $535.6m (4 Dec), outflows on 22 of 25 sessions; exchange
-balances of 2.753m BTC, a September-2025 high; perpetual funding at
--9.7% annualised with shorts paying about $6.2m a day; and the
-9 December FOMC as the binary switch (dots -> yields/dollar -> ETF
-flows -> price). Falsifiers are numeric and dated in both directions.
+Built from the latest verified print: spot $47,466 at 00:05:42Z on
+8 December 2026 (Binance via Finnhub), inside the 7 December range
+of $45,868-$48,767 and 15.9% above the $40,953 weekend low. Weekly
+US spot ETF outflows were $1.8bn, the second-worst week ever, with
+net assets of $56bn, the lowest since October 2024; Fear & Greed
+stood at 6. Open interest fell 2.9% in BTC terms as price rose, so
+the bounce reads as short covering rather than new leverage. The
+9 December FOMC is the switch: a 25bp hike is 96-98% priced, so the
+2027 dots decide, against a September 2027 dot of 4.1%, roughly two
+more 2027 hikes priced, and November payrolls at -6k versus +90k
+expected. Scenarios: pause dots 40% ($55-57k), as-priced grind 40%
+($48-52k), hawkish dots 20% ($44-46k); the weighted centre is
+$51.4k (0.40x56 + 0.40x50 + 0.20x45), and the $51,000 call sits
+7.4% above spot with 17 days to Christmas Day. Falsifiers are
+numeric and dated in both directions.
 
 ## Run
 

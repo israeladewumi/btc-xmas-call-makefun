@@ -1,33 +1,39 @@
-"""Entry for the make.fun bounty 'Christmas Day Bitcoin Call' (v2).
+"""Entry for the make.fun bounty 'Christmas Day Bitcoin Call' (v3).
 
 The program writes a short Bitcoin outlook to entry.txt in the output
 directory. The text is fixed, so every run produces byte-identical
-output. Figures were fetched from live market data on 7 December 2026
-(about 14:15Z): spot $46,669 at 14:10Z after a $40,953 weekend low,
-US spot ETF outflows of $715.6m (3 Dec) and $535.6m (4 Dec), exchange
-balances of 2.753m BTC on 3 Dec, perpetual funding at -9.7% annualised
-across 16 exchanges, and the FOMC decision due on 9 December 2026.
-This v2 replaces the round-1 entry (rank 515 of 2,183, 58.47%) by
-adding the exchange-balance and funding evidence the first text lacked.
+output. Figures use the latest verified print on 8 December 2026:
+spot $47,466 at 00:05:42Z (Binance via Finnhub), inside the 7 December
+range of $45,868-$48,767 and 15.9% above the $40,953 weekend low.
+Weekly US spot ETF outflows were $1.8bn with net assets of $56bn,
+open interest fell 2.9% in BTC terms as price rose, and the FOMC
+decision is due on 9 December 2026 with a 25bp hike 96-98% priced.
+The scenario centre is $51.4k (0.40x56 + 0.40x50 + 0.20x45), so the
+$51,000 call sits 7.4% above spot with 17 days to Christmas Day.
+This v3 replaces the round-2 entry (rank 32 of 2,628, 66.97%) with
+fresher figures and an explicit scenario-weighted derivation of the
+$51,000 call. The call itself is unchanged from v2.
 """
 
 import os
 
 ENTRY_PARTS = [
-    "BTC $46,669 14:10Z 7 Dec, +14% off Saturday's $40,953 low, "
-    "lowest since Jan 2024. ",
-    "Supply caps: US spot ETFs lost $715.6m on 3 Dec, $535.6m on "
-    "4 Dec, outflows 22 of 25 sessions; exchange balances 2.753m "
-    "BTC, a Sep-2025 high. ",
-    "Squeeze fuel: funding -9.7% annualised, shorts pay ~$6.2m/day; "
-    "71% of $414m liquidated by 10:00Z were shorts. ",
-    "9 Dec FOMC is the switch: 25bp hike priced, so dots move "
-    "yields/dollar, flows, price. ",
-    "Dovish dots squeeze to $55k+; hawkish reopen exits to $44k; "
-    "450 BTC/day issuance offsets neither. ",
-    "Base case: 4 Dec was capitulation (27th-largest outflow "
-    "despite -13.9%); outflows narrow, shorts cover. ",
-    "Wrong if two $500m+ outflow days follow 9 Dec or close "
+    "BTC $47,466 00:05Z 8 Dec, +15.9% off Sat $40,953 low "
+    "(7 Dec $45,868-$48,767), held on short covering, not "
+    "leverage: open interest fell 2.9% in BTC terms as price "
+    "rose. ",
+    "Capitulation: ETFs lost $1.8bn last week, 2nd-worst ever; "
+    "assets $56bn, lowest since Oct 2024; Fear & Greed 6. ",
+    "Washout caps forced selling; exchange balances cap "
+    "rallies. ",
+    "9 Dec FOMC: 25bp hike 96-98% priced, so 2027 dots "
+    "decide. ",
+    "Sep 2027 dot 4.1%; markets price ~2 more 2027 hikes, yet "
+    "Nov payrolls -6k vs +90k expected. ",
+    "Scenarios: pause dots 40% $55-57k; as-priced grind 40% "
+    "$48-52k; hawkish dots 20% $44-46k. ",
+    "Centre $51.4k; $51k +7.4% in 17 days. ",
+    "Wrong if two $500m+ outflow days follow 9 Dec or a close "
     "under $44k; too low on two $300m+ inflow days. ",
     "Christmas Day 2026 call: $51,000, range $45,000-$57,000, "
     "55% confidence.",
@@ -38,6 +44,8 @@ ENTRY = "".join(ENTRY_PARTS)
 MAX_CHARACTERS = 800
 
 REQUIRED_FRAGMENTS = [
+    "BTC $47,466 00:05Z 8 Dec",
+    "Centre $51.4k",
     "Christmas Day 2026 call: $51,000",
     "range $45,000-$57,000",
     "55% confidence.",
@@ -49,8 +57,9 @@ def validate(text):
 
     The gate wants UTF-8 text of 1 to 800 characters that is not only
     whitespace. The judge brief also wants the text to end with the
-    Christmas Day call, so the closing call, its range and the stated
-    confidence are checked here too, as is the absence of newlines.
+    Christmas Day call, so the fresh spot print, the scenario centre,
+    the closing call, its range and the stated confidence are checked
+    here too, as is the absence of newlines.
     """
     if len(text) > MAX_CHARACTERS:
         raise ValueError("entry exceeds the character cap")
